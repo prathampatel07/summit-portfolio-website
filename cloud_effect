@@ -1,0 +1,185 @@
+# Task: Build an Original Realistic Volumetric Cloud Rendering System
+
+Act as a senior WebGL engineer, GLSL shader developer, and real-time graphics specialist.
+
+I have provided a reference implementation of a volumetric cloud renderer. Carefully analyze its visual approach, rendering characteristics, cloud appearance, animation behavior, lighting, density, and atmospheric composition.
+
+**IMPORTANT COPYRIGHT REQUIREMENT:**
+The supplied shader is copyrighted and carries explicit restrictions against hosting, redistribution, modification, and commercial use. Do not copy, port, translate, rename, refactor, or minimally modify its implementation. Do not reproduce its distinctive source-code structure. Develop a genuinely independent implementation using general graphics concepts and independently written algorithms.
+
+## 1. Primary Objective
+
+Create a realistic, continuously animated volumetric cloud environment inspired by the visual characteristics of the reference.
+
+The target appearance should include:
+
+- Dense, naturally distributed volumetric clouds.
+- Soft, rounded cloud formations with irregular organic boundaries.
+- Multiple levels of cloud density.
+- Natural white, light-grey, and subtle bluish-grey cloud shading.
+- Soft transitions between illuminated and shaded cloud regions.
+- Deep atmospheric perspective.
+- A realistic blue atmospheric background.
+- Subtle warm sunlight illumination within the cloud formations.
+- Natural-looking depth and dimensionality.
+
+The final result must look like a living atmospheric environment rather than a collection of animated cloud sprites.
+
+## 2. Cloud Formation and Rendering
+
+Implement an original volumetric cloud-generation system.
+
+Explore independently designed techniques involving:
+
+- Procedural 3D noise.
+- Fractal Brownian Motion (fBM).
+- Multi-frequency density fields.
+- Volumetric ray marching.
+- Density thresholding and shaping.
+- Distance-dependent sampling quality.
+- Front-to-back transparency compositing.
+
+Cloud formations should have irregular, naturally connected structures rather than obvious repetitive patterns.
+
+Avoid:
+- Repetitive cloud textures.
+- Excessively sharp cloud edges.
+- Flat 2D cloud appearances.
+- Cartoon-style formations.
+- Excessively noisy or grainy surfaces.
+- Unnatural spherical cloud clusters.
+
+## 3. Lighting and Appearance
+
+Reproduce the general lighting mood of the reference:
+
+- Bright, soft white illumination on exposed cloud surfaces.
+- Subtle grey-blue shading in less illuminated regions.
+- Warm sunlight coloration in selected cloud areas.
+- Smooth atmospheric blending between clouds and sky.
+- Natural tonal transitions without excessive contrast.
+
+Lighting must respond naturally to cloud density and viewing direction.
+
+Do not introduce exaggerated god rays, dramatic cinematic flares, or artificial glow.
+
+## 4. Cloud Animation
+
+Clouds must remain continuously animated.
+
+Requirements:
+
+- Slow, gentle horizontal cloud movement.
+- Slight variation in movement across different cloud layers.
+- Natural evolution of cloud formations.
+- No sudden changes in cloud shape.
+- No visible animation loops.
+- No distracting movement.
+
+The animation should be subtle enough that visitors notice the environment is alive without feeling that the clouds are constantly moving.
+
+## 5. Camera and Interaction
+
+Support subtle mouse-responsive camera movement.
+
+- Small horizontal and vertical camera adjustments.
+- Smooth interpolation.
+- Gentle parallax.
+- No aggressive camera rotation.
+- No sudden movement when the cursor enters or exits the viewport.
+
+The camera should preserve the overall composition and cloud environment.
+
+## 6. SUN REQUIREMENT: STRICTLY DO NOT ANIMATE THE SUN
+
+This is extremely important.
+
+I do NOT want a rising sun effect.
+
+Do not implement:
+- Sun elevation animation.
+- Sun rising or setting.
+- Scroll-triggered sun movement.
+- Scroll-based sunlight transitions.
+- Animated sun positioning.
+- Camera-driven sun positioning.
+
+Keep the sun's position fixed.
+
+If a sun or sunlight source is included, its direction and position must remain stable throughout the experience.
+
+Only cloud movement and subtle atmospheric animation are required.
+
+## 7. Performance Requirements
+
+The renderer must be suitable for a production React Three Fiber website.
+
+Prioritize:
+
+- GPU-efficient shader calculations.
+- Adaptive ray-marching quality.
+- Distance-based level of detail.
+- Appropriate noise sampling frequency.
+- Efficient compositing.
+- Device pixel ratio optimization.
+- Responsive resizing.
+- Stable frame rates.
+- Graceful degradation on weaker GPUs.
+
+Avoid unnecessary CPU-side calculations and excessive texture lookups.
+
+## 8. Integration Requirements
+
+Before implementation:
+
+1. Inspect the existing project structure.
+2. Identify the existing Three.js / React Three Fiber rendering pipeline.
+3. Identify the current camera, scene, lighting, and background configuration.
+4. Determine how the new cloud renderer should integrate without breaking existing components.
+5. Preserve existing website functionality and visual design.
+
+Build the cloud system as a modular component that can be independently configured.
+
+Provide controls for:
+- Cloud density.
+- Cloud coverage.
+- Cloud movement speed.
+- Cloud opacity.
+- Lighting intensity.
+- Atmospheric depth.
+- Rendering quality.
+
+## 9. Visual Quality Validation
+
+Compare the final rendering against the supplied reference.
+
+Evaluate:
+
+- Cloud density and distribution.
+- Organic cloud boundaries.
+- Volumetric depth.
+- Light and shadow distribution.
+- Atmospheric integration.
+- Movement smoothness.
+- Overall realism.
+
+Do not consider the task complete simply because clouds appear on screen.
+
+The result must demonstrate convincing volumetric depth, natural cloud formations, and subtle continuous movement.
+
+## 10. Final Deliverable
+
+Deliver a fully integrated, independently implemented volumetric cloud environment.
+
+The implementation must:
+- Use original shader source.
+- Avoid copying the restricted reference implementation.
+- Respect all third-party library and asset licenses.
+- Work within the existing project architecture.
+- Be optimized for desktop and mobile.
+- Be ready for production deployment on my own domain.
+
+Before finishing, document the rendering approach, performance trade-offs, and any remaining limitations.
+
+**Final visual direction:** Realistic, soft, atmospheric, naturally animated volumetric clouds with fixed sunlight and absolutely no rising-sun animation.
+

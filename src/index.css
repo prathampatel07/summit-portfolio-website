@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --summit-primary: #1e82e0;
+  --summit-dark: #0b2147;
+  --summit-coral: #ff5c5c;
+  --summit-white: #ffffff;
+  --summit-neutral: #f5faff;
+  --summit-ice: #eff5fa;
+  --summit-ocean: #102d55;
+  --summit-glacier: #e6f1fa;
+  --summit-sage: #dcedd8;
+  --summit-border: #374151;
+  --summit-error: #d64545;
+
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-dot: "Doto", "Poppins", monospace;
+  --font-serif: "DM Serif Display", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #103769;
+  color: var(--summit-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--summit-neutral);
+  color: var(--summit-dark);
+  letter-spacing: 0.02em;
+}
+
+.font-dot {
+  font-family: var(--font-dot);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.section-sheet {
+  position: relative;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  margin-top: -32px;
+}
+
+@media (max-width: 768px) {
+  .section-sheet {
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    margin-top: -24px;
+  }
+}
+
+/* Smooth hairline scroll indicator animation */
+@keyframes hairlinePulse {
+  0% {
+    transform: scaleY(0.25);
+    transform-origin: top center;
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top center;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.25);
+    transform-origin: bottom center;
+    opacity: 0.45;
+  }
+}
+
+.scroll-hairline {
+  animation: hairlinePulse 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes flagWave {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  50% {
+    transform: skewY(-5deg) scaleX(0.93);
+  }
+}
+
+.summit-flag-cloth {
+  transform-origin: left center;
+  animation: flagWave 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hairline,
+  .summit-flag-cloth {
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--summit-coral);
+  outline-offset: 3px;
+}
